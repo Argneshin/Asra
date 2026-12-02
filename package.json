@@ -1,0 +1,24 @@
+{
+  "name": "asra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Asra (اسرا) — Telegram bot, Mini App and admin surface on Cloudflare Workers or shared PHP hosting.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "𝐃𝐞𝐯𝐏𝐚𝐫𝐬𝐢",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "dev": "turbo run dev",
+    "version:check": "node -e \"const fs=require('fs');const file=fs.readFileSync('VERSION','utf8').trim();const m=/FALLBACK_VERSION = '([^']+)'/.exec(fs.readFileSync('packages/core/src/version.ts','utf8'));if(!m){console.error('FALLBACK_VERSION not found in packages/core/src/version.ts');process.exit(1)}if(file!==m[1]){console.error('VERSION ('+file+') does not match packages/core FALLBACK_VERSION ('+m[1]+')');process.exit(1)}console.log('version ok: '+file)\""
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.6.3",
+    "vitest": "^3.2.4"
+  }
+}

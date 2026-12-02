@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pearl White & Pastel Green — light theme only in phase 0. */
+:root {
+  color-scheme: light;
+  --asra-pearl-100: #f7faf7;
+  --asra-pearl-300: #e3eee3;
+  --asra-ink-900: #1f2a22;
+  --asra-ink-500: #6b7a6e;
+}
+
+html {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--asra-pearl-100);
+  color: var(--asra-ink-900);
+}
+
+/* Mandatory branding footer — rendered by <Footer/>, never hand-written. */
+.asra-footer {
+  border-top: 1px solid var(--asra-pearl-300);
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: var(--asra-ink-500);
+}

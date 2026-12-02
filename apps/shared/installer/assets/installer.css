@@ -1,0 +1,169 @@
+/* Asra installer — Pearl White & Pastel Green.
+   Tokens mirror apps/web/lib/theme.ts; duplicated on purpose (no build coupling). */
+:root {
+  --pearl-50: #FCFDFC;
+  --pearl-100: #F7FAF7;
+  --pearl-200: #EFF5EF;
+  --pearl-300: #E3EEE3;
+  --green-50: #F0F9F1;
+  --green-100: #DCF2DE;
+  --green-200: #B8E5BC;
+  --green-300: #8FD495;
+  --green-400: #6BC072;
+  --green-500: #4FA857;
+  --green-600: #3D8A44;
+  --green-700: #2F6B35;
+  --ink-900: #1F2A22;
+  --ink-700: #3B4A3F;
+  --ink-500: #6B7A6E;
+  --ink-300: #A8B3AB;
+  --danger-500: #D14D4D;
+  --danger-600: #B23A3A;
+  --success-500: #4FA857;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --font-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--pearl-100);
+  color: var(--ink-900);
+  line-height: 1.9;
+}
+
+a { color: var(--green-600); }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--pearl-200);
+  border-radius: 6px;
+  padding: 0 .35em;
+  direction: ltr;
+  display: inline-block;
+}
+
+.asra-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--pearl-50);
+  border-bottom: 1px solid var(--pearl-300);
+}
+
+.asra-brand { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--green-700); }
+.asra-brand span { font-weight: 500; color: var(--ink-500); font-size: .85rem; }
+.asra-version { margin: 0; font-size: .78rem; color: var(--ink-500); }
+
+.asra-shell { max-width: 860px; margin: 0 auto; padding: 1.75rem 1.25rem 2.5rem; }
+
+.asra-progress {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: .5rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.asra-progress__item {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: .55rem .5rem;
+  border-radius: var(--radius-md);
+  background: var(--pearl-50);
+  border: 1px solid var(--pearl-300);
+  font-size: .72rem;
+  color: var(--ink-500);
+  text-align: center;
+}
+
+.asra-progress__number {
+  font-weight: 700;
+  width: 1.6rem;
+  height: 1.6rem;
+  line-height: 1.6rem;
+  border-radius: 50%;
+  margin: 0 auto;
+  background: var(--pearl-200);
+  color: var(--ink-700);
+}
+
+.asra-progress__item.is-done { border-color: var(--green-200); background: var(--green-50); color: var(--green-700); }
+.asra-progress__item.is-done .asra-progress__number { background: var(--green-500); color: #fff; }
+.asra-progress__item.is-current { border-color: var(--green-400); box-shadow: 0 0 0 2px var(--green-100); color: var(--ink-900); }
+
+.asra-card {
+  background: var(--pearl-50);
+  border: 1px solid var(--pearl-300);
+  border-radius: var(--radius-xl);
+  padding: 1.6rem 1.5rem;
+  box-shadow: 0 10px 30px -24px rgba(31, 42, 34, .55);
+}
+
+.asra-card__title { margin: 0 0 .35rem; font-size: 1.35rem; color: var(--green-700); }
+.asra-card p { color: var(--ink-700); }
+
+.asra-field { display: block; margin-bottom: 1rem; }
+.asra-field > span { display: block; font-size: .82rem; color: var(--ink-700); margin-bottom: .35rem; }
+.asra-field input[type="text"], .asra-field input[type="password"], .asra-field input[type="url"], .asra-field input[type="number"] {
+  width: 100%;
+  padding: .65rem .8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--pearl-300);
+  background: #fff;
+  font-family: inherit;
+  font-size: .95rem;
+  color: var(--ink-900);
+}
+.asra-field input:focus { outline: 2px solid var(--green-300); outline-offset: 1px; border-color: var(--green-300); }
+
+.asra-check { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; font-size: .9rem; color: var(--ink-700); }
+
+.asra-button {
+  display: inline-block;
+  border: 0;
+  cursor: pointer;
+  padding: .7rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--green-500);
+  color: #fff;
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.asra-button:hover { background: var(--green-600); }
+.asra-button[disabled] { background: var(--ink-300); cursor: progress; }
+.asra-button--ghost { background: transparent; color: var(--green-700); border: 1px solid var(--green-300); }
+
+.asra-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+
+.asra-alert { border-radius: var(--radius-md); padding: .7rem .9rem; font-size: .85rem; margin: 0 0 1rem; }
+.asra-alert--info { background: var(--green-50); color: var(--green-700); border: 1px solid var(--green-100); }
+.asra-alert--warn { background: #FFF8E8; color: #8A6B18; border: 1px solid #F3E2B3; }
+.asra-alert--error { background: #FDF1F1; color: var(--danger-600); border: 1px solid #F2C9C9; }
+
+.asra-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.asra-table th, .asra-table td { text-align: right; padding: .5rem .6rem; border-bottom: 1px solid var(--pearl-300); }
+.asra-table th { color: var(--ink-500); font-weight: 600; }
+.asra-ok { color: var(--success-500); font-weight: 700; }
+.asra-fail { color: var(--danger-500); font-weight: 700; }
+
+.asra-delete-note { text-align: center; font-size: .8rem; color: var(--ink-500); margin-top: 1.25rem; }
+
+.asra-footer {
+  border-top: 1px solid var(--pearl-300);
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-size: .75rem;
+  color: var(--ink-500);
+  background: var(--pearl-50);
+}

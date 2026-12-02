@@ -1,0 +1,11 @@
+# The installer refuses to run once config/installed.lock exists.
+# index.php returns 403 as well; this rule blocks every file in the folder.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{DOCUMENT_ROOT}/config/installed.lock -f
+    RewriteRule ^ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

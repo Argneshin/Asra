@@ -1,0 +1,33 @@
+{
+  "name": "argneshin/asra-shared",
+  "description": "Asra (اسرا) — shared hosting parity surface: domain, ports, utils and the web installer.",
+  "type": "project",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "𝐃𝐞𝐯𝐏𝐚𝐫𝐬𝐢",
+      "role": "Author"
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "ext-pdo": "*",
+    "ext-curl": "*",
+    "ext-openssl": "*",
+    "ext-mbstring": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Asra\\Shared\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Asra\\Shared\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+vendor/
+
+# builds
+dist/
+.next/
+out/
+build/
+.turbo/
+.wrangler/
+coverage/
+*.tsbuildinfo
+
+# local env / secrets
+.env
+.env.*
+!.env.example
+apps/shared/config/.env
+
+# installer state
+apps/shared/config/installed.lock
+
+# runtime state (shared hosting)
+apps/shared/storage/
+apps/shared/logs/
+
+# editor / OS
+.DS_Store
+*.log

@@ -1,0 +1,26 @@
+# The only Wrangler config: Deploy button, CI and local dev all read this file.
+# Local dev: from apps/worker, `wrangler dev --config ../../wrangler.toml` (see DEPLOY.md).
+# Paths below are resolved relative to this file, so `main` points at the worker sources.
+name = "is-asra"
+main = "apps/worker/src/index.ts"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "ASRA_DB"
+database_name = "asra"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[kv_namespaces]]
+binding = "ASRA_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+APP_VERSION = "0.1.0"
+TELEGRAM_BOT_USERNAME = "isAsra"
+
+# Required secrets (set with `wrangler secret put NAME`, or through the Deploy button):
+#   TELEGRAM_BOT_TOKEN
+#   TELEGRAM_ADMIN_USER_ID
+#   NOAPAY_API_KEY
+#   NOAPAY_WEBHOOK_SECRET
+#   WEB_SESSION_SECRET

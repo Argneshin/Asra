@@ -1,0 +1,53 @@
+name: Deploy shared hosting
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/shared/**"
+      - "db/**"
+      - ".github/workflows/deploy-shared.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-shared-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-php:
+    name: PHP syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+      - name: Lint every PHP file
+        run: |
+          find apps/shared -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Run the NoaPay signature test
+        run: php apps/shared/tests/NoaPaySignatureTest.php
+
+  deploy:
+    name: Upload to shared hosting
+    needs: lint-php
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload apps/shared over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./apps/shared/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/config/.env
+            **/config/installed.lock
+            **/storage/**
+            **/logs/**
